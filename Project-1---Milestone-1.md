@@ -1,11 +1,3 @@
-
-<hr/>
-
-**_I upload the Korean version of my wiki below the English version._**
-
-**_If it is not allowed to upload the Korean version, I will upload only the English version next time._**
-
-
 # **_English Version_**
 
 
