@@ -66,7 +66,7 @@ mlfq.c
 struct cqueue mlfq[3];
 ```
 
-*isempty(), isfull(), equeue(), dequeue(), showqueue()* are basic functions about queue.
+- *isempty(), isfull(), equeue(), dequeue(), showqueue()* are basic functions about queue.
 
 ## Only RUNNABLE processes
 
