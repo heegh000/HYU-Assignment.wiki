@@ -68,30 +68,30 @@ struct proc {
 ## Stack allocation
 
 ```c
-for(i = 0; i < NTHREAD; i++) 
+  for(i = 0; i < NTHREAD; i++)
     if(mainth->stack[i] != -1)
-	  break;
+      break;
 
   if(i != NTHREAD) {
-	 usp = mainth->stack[i];
-	 th->stackbot = usp;
-	 mainth->stack[i] = -1;
+    usp = mainth->stack[i];
+    th->stackbot = usp;
+    mainth->stack[i] = -1;
   }
   else {
     sz = mainth->sz;
 
-	if( (sz = allocuvm(mainth->pgdir, sz, sz + 2*PGSIZE)) == 0) {
+    if( (sz = allocuvm(mainth->pgdir, sz, sz + 2*PGSIZE)) == 0) {
       kfree(th->kstack);
-	  th->kstack = 0;
-	  mainth->prevth = th->prevth;
-	  th->prevth->nextth = mainth;
-	 
-	  th->state = UNUSED;
+      th->kstack = 0;
+      mainth->prevth = th->prevth;
+      th->prevth->nextth = mainth;
+      th->state = UNUSED;
 
       release(&ptable.lock);
-	  return -1;
-	}
-	clearpteu(mainth->pgdir, (char*)(sz - 2*PGSIZE));
+      return -1;
+    }
+    clearpteu(mainth->pgdir, (char*)(sz - 2*PGSIZE));
+  }
 ```
 
 - To allocate stack to a thread, I check **stack[NTHREAD]** of main thread.
@@ -158,32 +158,32 @@ thread_exit(void *retval)
 
 ```c
 if(p->state == ZOMBIE) { 
-	*retval = p->retval;
+  *retval = p->retval;
   kfree(p->kstack);
   p->kstack = 0;
 
   for(i = 0; i < NTHREAD; i++)
-	  if(mainth->stack[i] == -1)
+    if(mainth->stack[i] == -1)
       break;
-	     
+      
   mainth->stack[i] = p->stackbot;
 
   p->idx = 0;
-	p->parent = 0;
+  p->parent = 0;
   p->state = UNUSED;
 
   p->nextth->prevth = p->prevth;
-	p->prevth->nextth = p->nextth;
-	    
-	p->thid = 0;
-	p->mainth = 0;
-	p->nextth = 0;
-	p->prevth = 0;
-	p->recentth = 0;
+  p->prevth->nextth = p->nextth;
+    
+  p->thid = 0;
+  p->mainth = 0;
+  p->nextth = 0;
+  p->prevth = 0;
+  p->recentth = 0;
   p->runblenum = 0;
 
-	release(&ptable.lock);
-	return 0;
+  release(&ptable.lock);
+  return 0;
 }
 ```
 
@@ -220,26 +220,26 @@ if(p->state == ZOMBIE) {
 
 ```c
 if(myproc() && myproc()->state == RUNNING &&
-    tf->trapno == T_IRQ0+IRQ_TIMER) {
+  tf->trapno == T_IRQ0+IRQ_TIMER) {
 
-    passti++;
-    addtick(myproc()->mainth->idx, 1);
-    if((myproc()->mainth->level == -1 || myproc()->mainth->level == 0) && passti == HQUANTUM) {
-      addtick(myproc()->mainth->idx, -1);
-      yield();  
-    } 
-    else if(myproc()->mainth->level == 1 && passti == MQUANTUM) {
-      addtick(myproc()->mainth->idx, -1);
-      yield();
-    } 
-    else if(myproc()->mainth->level == 2 && passti == LQUANTUM) {
-      addtick(myproc()->mainth->idx, -1);
-      yield();
-    }	
-	else {
-      thread_yield();
-    }
+  passti++;
+  addtick(myproc()->mainth->idx, 1);
+  if((myproc()->mainth->level == -1 || myproc()->mainth->level == 0) && passti == HQUANTUM) {
+    addtick(myproc()->mainth->idx, -1);
+    yield();  
+  } 
+  else if(myproc()->mainth->level == 1 && passti == MQUANTUM) {
+    addtick(myproc()->mainth->idx, -1);
+    yield();
+  } 
+  else if(myproc()->mainth->level == 2 && passti == LQUANTUM) {
+    addtick(myproc()->mainth->idx, -1);
+    yield();
+  }	
+  else {
+    thread_yield();
   }
+}
 ```
 
 - If there is still time quantum left, **thread_yield** is called every 1 tick.
@@ -255,26 +255,25 @@ thread_scheduler(void)
   struct proc *cur = myproc();
   
   if(cur->mainth->runblenum == 0) {
-	yield_no_thread();
+    yield_no_thread();
   }
- 
   else {
     for(p = cur->nextth; p != cur; p = p->nextth) {
       if(p->state != RUNNABLE)
         continue;
-      
         
       p->state = RUNNING;
       p->mainth->recentth = p;
       p->mainth->runblenum--;
       mycpu()->proc = p;
-	  switchuvm(p);
+      switchuvm(p);
       swtch(&cur->context, p->context);
-	  return;
+      return;
     }
+
     if(p == cur &&p->state == RUNNABLE) {
       p->state = RUNNING; 
-	  p->mainth->runblenum--;
+      p->mainth->runblenum--;
       p->mainth->recentth = p;
       mycpu()->proc = p;
     }
