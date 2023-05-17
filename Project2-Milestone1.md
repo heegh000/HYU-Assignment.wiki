@@ -95,16 +95,16 @@ void pthread_exit(void *retval);
 
 ```c
 struct thread {
-	char *kstack;
-	struct trapframe *tf;    // thread must have own kstack, trapframe and context
-	struct context *context; // becasue of context switch.
-	enum procstate state;    // thread must have own state because of SLEEPING.
-	void *chan;              // for sleep()
-	int th_id                // own Thread id to indentify
-	int next_th_idx          // for RR Scheduling between thread.
-	int proc_idx             // To fetch the process state(allotment, level etc.)
-	int killed               // for kill()
-	...                      // I will add or remove other members later. It is just design
+  char *kstack;
+  struct trapframe *tf;    // thread must have own kstack, trapframe and context
+  struct context *context; // becasue of context switch.
+  enum procstate state;    // thread must have own state because of SLEEPING.
+  void *chan;              // for sleep()
+  int th_id                // own Thread id to indentify
+  int next_th_idx          // for RR Scheduling between thread.
+  int proc_idx             // To fetch the process state(allotment, level etc.)
+  int killed               // for kill()
+  ...                      // I will add or remove other members later. It is just design
 };
 ```
 ### thtable
