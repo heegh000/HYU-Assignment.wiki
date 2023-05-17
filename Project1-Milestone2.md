@@ -45,9 +45,9 @@ struct proc {
 mlfq.h
 
 struct cqueue {
-int procidx[MAXCAPACITY];
-int head;
-int tail;
+  int procidx[MAXCAPACITY];
+  int head;
+  int tail;
 };
 
 defs.h
@@ -131,11 +131,9 @@ pickprocmlfq(void)
 trap.c
 
 void
-trap(struct trapframe *tf)
-{
+trap(struct trapframe *tf) {
 ...
-if(myproc() && myproc()->state == RUNNING &&
-    tf->trapno == T_IRQ0+IRQ_TIMER) {
+  if(myproc() && myproc()->state == RUNNING && tf->trapno == T_IRQ0+IRQ_TIMER) {
 
     addtick(myproc()->idx, 1);
 
@@ -144,15 +142,15 @@ if(myproc() && myproc()->state == RUNNING &&
       yield();  
     } 
     else {
-        passti++;
-        if(myproc()->level == 1 && passti == 2) {
-          addtick(myproc()->idx, -1);
-          yield();
-        } 
-        else if(myproc()->level == 2 && passti == 4) {
-          addtick(myproc()->idx, -1);
-          yield();
-        }
+      passti++;
+      if(myproc()->level == 1 && passti == 2) {
+        addtick(myproc()->idx, -1);
+        yield();
+      }
+      else if(myproc()->level == 2 && passti == 4) {
+        addtick(myproc()->idx, -1);
+        yield();
+      }
     }
   }
 ...
@@ -162,13 +160,12 @@ if(myproc() && myproc()->state == RUNNING &&
 proc.c
 
 void
-scheduler(void)
-{
+scheduler(void) {
 ...
-      swtch(&(c->scheduler), ptable.proc[idx].context);
-      switchkvm();
-      ptable.proc[idx].ticks++;
-      passti = 0; //reset the passti after switch
+  swtch(&(c->scheduler), ptable.proc[idx].context);
+  switchkvm();
+  ptable.proc[idx].ticks++;
+  passti = 0; //reset the passti after switch
 ...
 }
 ```
@@ -210,19 +207,19 @@ void
 scheduler(void)
 {
 ...
-if(ptable.proc[idx].ticks == 9 && ptable.proc[idx].level == 1 && ptable.proc[idx].killed == 0)
-        passti += 1;   
+  if(ptable.proc[idx].ticks == 9 && ptable.proc[idx].level == 1 && ptable.proc[idx].killed == 0)
+    passti += 1;   
    
 ...
 
-if(ptable.proc[idx].level == 0 && ptable.proc[idx].ticks >= 5) {
-         ptable.proc[idx].ticks = 0;
-         ptable.proc[idx].level = 1;
-       }
-       else if(ptable.proc[idx].level == 1 && ptable.proc[idx].ticks >= 10) {  
-         ptable.proc[idx].ticks = 0;
-         ptable.proc[idx].level = 2;
-       }
+  if(ptable.proc[idx].level == 0 && ptable.proc[idx].ticks >= 5) {
+    ptable.proc[idx].ticks = 0;
+    ptable.proc[idx].level = 1;
+  }
+  else if(ptable.proc[idx].level == 1 && ptable.proc[idx].ticks >= 10) {  
+    ptable.proc[idx].ticks = 0;
+    ptable.proc[idx].level = 2;
+  }
 ...
 }
 ```
@@ -249,17 +246,17 @@ void
 scheduler(void)
 {
 ...
-      beforetick = sys_uptime();
+  beforetick = sys_uptime();
 ...
-      swtch(&(c->scheduler), ptable.proc[idx].context);
-      switchkvm();   
+  swtch(&(c->scheduler), ptable.proc[idx].context);
+  switchkvm();   
 ...   
-      pbcount += sys_uptime() - beforetick;
+  pbcount += sys_uptime() - beforetick;
 ...
-      if(pbcount >= 100) {
-        pbcount = 0;
-        priorityboost();
-      }
+  if(pbcount >= 100) {
+    pbcount = 0;
+    priorityboost();
+  }
 ...
 }
 
@@ -277,6 +274,7 @@ priorityboost(void)
     else
       break;
   }
+
   for (;;) {
     if (!isfull(0) && !isempty(2)) {
       idx = dequeue(2);
@@ -326,8 +324,8 @@ priorityboost(void)
 ```c
 //for stride scheduling
 struct node {
-	int idx;
-	uint passval;
+  int idx;
+  uint passval;
 };
 ```
 
@@ -354,10 +352,10 @@ void
 scheduler(void)
 {
 ...
-if(ptable.proc[idx].state == RUNNABLE) {
-        minpv += BIGNUM / ptable.proc[idx].tickets;
-        heapinsert(idx, minpv);
-      }
+  if(ptable.proc[idx].state == RUNNABLE) {
+    minpv += BIGNUM / ptable.proc[idx].tickets;
+    heapinsert(idx, minpv);
+  }
 ...
 }
 ```
@@ -485,18 +483,18 @@ void
 scheduler(void)
 {
 ...
-      idx = pickprocmlfq();  
+  idx = pickprocmlfq();  
   
-      if(idx == -1) {
+  if(idx == -1) {
         
-        if(istiin) {  
-          mlfqtickets = 100 - sumtickets;
-          mlfqpv += BIGNUM / mlfqtickets;
-          istiin = 0;
-        } 
-        release(&ptable.lock);
-        continue;
-      }
+    if(istiin) {  
+      mlfqtickets = 100 - sumtickets;
+      mlfqpv += BIGNUM / mlfqtickets;
+      istiin = 0;
+    } 
+    release(&ptable.lock);
+    continue;
+  }
 ...
 }
 ```
