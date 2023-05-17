@@ -1,12 +1,12 @@
-# **Introduction**
+# 1. Introduction
 - The goal of this project is to implement a new scheduler by combining MLFQ and Stride.
 - To do this, I made 2 header files (*mlfq.h, minheap.h*) and 2 source files. (*mlfq.c, minheap.c*) And I modified the source codes(*proc.c, trap.c etc*) of original xv6.
 - I tried to solve the problems caused by combining and make the structure of MLFQ and Stride similar.
 
 
-# **MLFQ Scheduler Imeplement**
+# 2. MLFQ Scheduler Imeplement
 
-## **1. Big Picture**
+## Big Picture
 ![P1M2_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/39e993e6-6288-438f-876c-81d3ccf8aa03)
 - I divided the scheduler to three parts.
 1. Pick stage
@@ -22,7 +22,8 @@
     In this stage, the level of the process is set to the proper level. If the state of the process is RUNNABLE, it is enqueued. And priority boost is performed per 100 ticks.
     
 
-## **2. Index**
+
+## Index
 
 - I chooses Index as the way to access PCB. I use index of *ptable.proc* array. To manage the index, I made the queues implemented with array. Index array needs more memory but it is intuitive and faster than pointer.
 
@@ -67,7 +68,7 @@ struct cqueue mlfq[3];
 
 *isempty(), isfull(), equeue(), dequeue(), showqueue()* are basic functions about queue.
 
-## **3. Only RUNNABLE processes**
+## Only RUNNABLE processes
 
 - Only RUNNABLE processes can exist in the queues.
 ![P1M2_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/cb8f34f7-d40f-40bb-840c-20490f083f22)
@@ -115,14 +116,14 @@ pickprocmlfq(void)
     If the process that is the target of *kill()* is SLEEPING, its state becomes RUNNABLE at the function. In this case, the process is enqueued to high level queue, because it is profitable to remove it in the queue as soon as possible.
     
 
-## **4. Dequeue before the Switch**
+## Dequeue before the Switch
 
 - If the next process is determined by the MLFQ Scheduler, it will have to be dequeued and go to switch. There are two reasons why the process is dequeued before the switch.
 1. Only RUNNABLE process can exist in the queues. RUNNING is no exception.
 2. When a process goes back to the scheduler by calling *sleep()* or *exit()*, the state of the process becomes SLEEPING or ZOMBIE. So the processes cant exist in the queue.
 - If I chooses this way, the MLFQ Scheduler code is simplified because dequeue only happens in one place. So I just have to think about when to enqueue.
 
-## **5. Time Quantum**
+## Time Quantum
 
 - Time quantum of each queues is different. I modified *trap()* to ignore timer interrupt that doesn’t match with time quantum.
 
@@ -177,7 +178,7 @@ scheduler(void)
 
 - I defined a integer variable **passti.** **passti** is incremented by 1 per timer interrupt. It is reset in the scheduler after the switch. If ****passti** doesn’t match with time quantum, the process doesn’t call *yield()* in *trap()*.
 
-## **6. Time Allotment and Level**
+## Time Allotment and Level
 
 ```c
 proc.h
@@ -197,7 +198,6 @@ struct proc {
 
 ![P1M2_P5](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a983767e-64aa-4ce4-8fe0-5f3e15edea9f)
 ![P1M2_P6](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a1897e42-ee9e-489b-864a-71b3571af1a9)
-
 
 
 1. The ticks of the process are incremented by 1 tick in *trap()* per timer interrupt.
@@ -240,7 +240,7 @@ if(ptable.proc[idx].level == 0 && ptable.proc[idx].ticks >= 5) {
     Because the allotment of the middle level queue is 10 ticks, the process must give up CPU after 1 tick. So, In this case, the MLFQ Scheduler increment *passti* by 1 in advance before switching
     
 
-## **7. Priority Boost**
+## Priority Boost
 
 ```c
 proc.c
@@ -299,9 +299,9 @@ priorityboost(void)
 
 - If **pbcount** is 99 ticks and the MLFQ scheduler picks a process in the low level queue, the process runs for 4ticks and pbcount becomes 103 ticks. Priority Boost is performed when **pbcount** is 103 ticks. Because after the process goes back to scheduler, the MLFQ Scheduler performs Priority Boost at the bottom of the for-loop of *scheduler()*.
 ---
-# **Stride Scheduler Implement**
+# 2. Stride Scheduler Implement
 
-## **1. Big Picture**
+## Big Picture
 
 ![P1M2_P9](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9fcdae64-d236-4101-a851-7de83902a7b0)
 
@@ -319,7 +319,7 @@ priorityboost(void)
     In this stage, The pass value of the process is incremented by its own **stride**. If the state of the process is RUNNABLE, it is inserted.
     
 
-## **2. Index**
+## Index
 
 - I chooses index and array like the MLFQ Scheduler design. I made a minimum heap implemented with array. The minimum heap is fast to access a minimum value, insert a new data and delete.
 
@@ -345,7 +345,7 @@ int             getpvheap(void);
 void            showheap(void);
 ```
 
-## **3. Pass Value**
+## Pass Value
 
 ```c
 proc.c
@@ -374,7 +374,7 @@ if(ptable.proc[idx].state == RUNNABLE) {
 - If the prcoess calls *yield()* and goes back to scheudler, the pass value is incremented by stride.
 - In the above case, I think ① is more efficient than ②. Buecasue suppose that there is a process which has 70 % tickets and calls only *yield().* If I choose ②, that is a waste of CPU resources.
 
-## **4. Only RUNNABLE processes**
+## Only RUNNABLE processes
 
 - Only RUNNABLE processes can exist in the minimum heap like the MLFQ Scheduler design.
 
@@ -402,7 +402,7 @@ if(ptable.proc[idx].state == RUNNABLE) {
 
     If a process that is a target of *kill()* is SLEEPING, its state becomes RUNNABLE at the function. Because the state of process becomes RUNNABLE, it is inserted with pass values initialized to minimum.
 
-## **5. Delete before the Switch**
+## Delete before the Switch
 
 - Similar to the MLFQ Scheduler design, A process must be deleted before the switch.
 - I won’t consider delete when the process calls *sleep()* or *exit()*. Because delete already happens before running.
@@ -410,7 +410,7 @@ if(ptable.proc[idx].state == RUNNABLE) {
 - And It is simple to change the tickets which a process has. I just have to check tickets change is possible and just change its tickets.
 - Because the process is already deleted, will go back to scheduler and will be inserted when it becomes RUNNABLE.
 
-## **6. set_cpu_share()**
+## set_cpu_share()
 
 ```c
 proc.c
@@ -453,9 +453,9 @@ set_cpu_share(int reqtickets)
 - My design doesn’t insert the process to the heap in *set_cpu_share()*.  My *set_cpu_share()* just only sets the level and gives tickets.
 - Insert only happens where the MLFQ/Stride Scheduler after *yield(), wakeup() and kill()*.  Because only RUNNABLE process is inserted.
 ---
-# **Combining MLFQ and Stride**
+# 3. Combining MLFQ and Stride
 
-## **1. Big Picture**
+## Big Picture
 
 ![P1M2_P13](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c5ad8a75-999c-4354-8f08-b1d054376222)
 
@@ -466,7 +466,7 @@ set_cpu_share(int reqtickets)
 2. If the pass value of the minimum heap is minimum, the process which has minimum can run
 - The MLFQ Scheduler and the Stride Scheduler are very similar. Only RUNNABLE processes, Dequeue before the switch, where to insert and delete etc.  
 
-## **2. The MLFQ Scheduler has tickets and pass values**
+## The MLFQ Scheduler has tickets and pass values
 
 ```c
 proc.c
@@ -511,7 +511,7 @@ scheduler(void)
 - If I insert the process in *set_cpu_share()* and the process calls sleep(), It is violation of Only RUNNABLE and the same process is inserted.
 - So the process calls *set_cpu_share()*, goes back to the MLFQ scheduler and is inserted If it is UNNABLE. At that time, the pass value of the MLFQ Scheduler is incremented by its stride * how long the process has run.
 
-## **3. Time Quantum**
+## Time Quantum
 
 ![P1M2_P15](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7e764cb9-c53a-4425-88a4-04d9a9e4e197)
 ![P1M2_P16](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c2ab4b05-1655-44cc-93d9-3b61c342e522)
@@ -523,7 +523,7 @@ scheduler(void)
 - I think this design is no problem. This is a safe design as long as the pass value of the MLFQ is incremented by stride proportional to how long the process has run.
 - I think relationship between MLFQ and Stride is equal not hierarchical.
 
-## **4. Tickets don’t mean Actual Time.**
+## Tickets don’t mean Actual Time.
 
 ![P1M2_P17](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/24bcc266-dfe1-41b3-963e-be1824c097ca)
 ![P1M2_P18](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/48aa9da6-968c-4f7b-93e7-a05a7879ecfa)
@@ -535,7 +535,7 @@ scheduler(void)
 - I judged overall running without any major problems is more important even though some processes take a loss. That is penny wise and pound foolish.
 - Tickets is just an opportunity to be chosen. After being picked, it is the responsibility of the process whether it runs to the end or gives up before the timer interrupt.
 
-## **5. Results of the test code**
+## Results of the test code
 
 1. One process(MLFQ_LEVCNT)
 
