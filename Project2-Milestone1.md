@@ -31,7 +31,7 @@
 
 ## 1. pthread_create
 
-### Simple Description
+### Description
 
 - This function creates a new thread. The thread starts the execution by invoking start_routine()
 
@@ -52,7 +52,7 @@ int pthread_create (pthread_t *thread, const pthread_attr_t *attr, void *(*start
 
 ## 2. pthread_join
 
-### Simple Description
+### Description
 
 - The thread that calls this function waits for the thread with the ID passed as argument.
 
@@ -71,7 +71,7 @@ int pthread_join(pthread_t th, void **thread_return);
 
 ## 3. pthread_exit
 
-### Simple Description
+### Description
 
 - This function terminates the thread that calls this function.
 
