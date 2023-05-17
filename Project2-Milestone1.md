@@ -29,13 +29,13 @@
 
 # Step B. POSIX thread
 
-## 1. pthread_create
+## pthread_create
 
-### Description
+### 1. Description
 
 - This function creates a new thread. The thread starts the execution by invoking start_routine()
 
-### Parameter
+### 2. Parameter
 
 ```c
 int pthread_create (pthread_t *thread, const pthread_attr_t *attr, void *(*start_routine)(void *), void *arg)
@@ -46,17 +46,17 @@ int pthread_create (pthread_t *thread, const pthread_attr_t *attr, void *(*start
 - **void \*(\*start_routine)(void \*)** : Pass the address of the function to be run by the thread.
 - **void \*arg** : Pass the arguments of the *start_routine.*
 
-### Return Value
+### 3. Return Value
 
 - On success, pthread_create() returns 0; on error, it returns an error number.
 
-## 2. pthread_join
+## pthread_join
 
-### Description
+### 1. Description
 
 - The thread that calls this function waits for the thread with the ID passed as argument.
 
-### Parameter
+### 2. Parameter
 
 ```c
 int pthread_join(pthread_t th, void **thread_return);
@@ -65,17 +65,17 @@ int pthread_join(pthread_t th, void **thread_return);
 - **pthread_t th** :  Pass the ID of the thread to be terminated
 - **void \*\*thread_return** : If not NULL, this function copies the value of the target thread supplied to *pthread_exit*.
 
-### Return Value
+### 3. Return Value
 
 - On success, pthread_create() returns 0; on error, it returns an error number.
 
-## 3. pthread_exit
+## pthread_exit
 
-### Description
+### 1. Description
 
 - This function terminates the thread that calls this function.
 
-### Parameter
+### 2. Parameter
 
 ```c
 void pthread_exit(void *retval);
