@@ -1,6 +1,6 @@
 # Step A. Process and Thread
 
-## 1. Process
+## Process
 
 - “Process” means the computer program that t is loaded into memory and is running.
 - A process is allocated the resources ( CPU, memory space etc. ) by OS. OS gives the process illusion that it uses whole resources alone
@@ -8,20 +8,20 @@
 - Each process has each *code, data, stack, heap*. So, Processes can’t access the data of other process.
 - Processes can interact with other processes by using IPC (pipe, socket etc.)
 
-## 2. Thread
+## Thread
 
 - “Thread” means a single sequential flow of control within a program. A thread uses the process’ the resources allocated by OS.
 - The threads that are created by the process shares *code, data, heap.*  But, Each thread has own stack and register.
 - So, There may be a race condition because the threads can access heap data and global data shared with other thread.
 - The process has one or more threads.
 
-## 3. Context Switch between Process
+## Context Switch between Process
 
 - Before the switch, CR3 register must be changed into *pgdir* of the process to run. In other words, the virtual address space must be changed into it of the process to run. Because processes have own address space.
 - After changing the virtual address space, the context switch is occured.
 - There is more overhead than switching between threads, because cache memory will be changed.
 
-## 4. Context Switch between Thread
+## Context Switch between Thread
 
 - Becaue threads that are created by one process has a same address space, the address space don’t have to be changed.
 - After storing the state of the thread in the kernel stack, the thread will be switched the other thread.
@@ -85,7 +85,7 @@ void pthread_exit(void *retval);
 
 # Step C. Design LWP
 
-## 1. ThCB and thtable
+## ThCB and thtable
 
 ### 1. ThCB
 
@@ -107,7 +107,7 @@ struct thread {
 	...                      // I will add or remove other members later. It is just design
 };
 ```
-### 2. thtable
+### thtable
 
 - I will Implement **thtable** simliar to ptable. **thtable** contains *struct thread* array like *struct proc proc[NPROC].*
 - I'm considering between 2 designs.
@@ -121,7 +121,7 @@ struct thread {
 
 2. *struct proc* has a thtable as a member. The main thread uses the member of *struct proc* as before. Other threads ues the member of struct thread. Advantage of this design is that single thread process act as before. Because I don't modified *struct proc*
 
-## 3. Stack allocation
+## Stack allocation
 
 ![P2M1_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/07afe7ea-0c64-4ae3-a6e3-c4621d1e1311)
 ![P2M1_P4](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/196d4384-3546-4c3e-90b1-6c657bb76828)
@@ -133,12 +133,12 @@ struct thread {
 - Refering to *exec(),*  I will allocate 2 pages (4KB \* 2). One is a gurad page that is used to prevent protection issue and other is acutal user stack.
 - After finding proper space, I will set *esp* of the thread when perparing trapframe.
 
-## 4. Swtich
+## Swtich
 
 - All thread created in same process share the address space. So I don’t have to change cr3 register by calling *switchuvm().* Just do context switch between thread.
 - I will implement *schduler_thread()* that finds the next thread to run by using next_th_idx.
 
-## 5. Basic LWP Operations
+## Basic LWP Operations
 
 ### 1. thread_create
 - I will implement *thread_create()* similar to the *exec()*.
@@ -158,7 +158,7 @@ struct thread {
 - This function only terminates the thread that calls it. Other thread can run.
 - The thread’s state becomes ZOMBIE. Resources of the thread  to be terminated are cleaned in the thread that calls *thread_join()*
 
-## 6. Interaction with other services in xv6
+## Interaction with other services in xv6
 
 ### 1. Exit
 
@@ -203,7 +203,7 @@ struct thread {
 - The existing scheduler is in charge of context switch between process.
 - The new scheduler is in charge of context switch between process by using RR.
 
-## 7. Unsolved Problems
+## Unsolved Problems
 
 ### 1. Heap
 
