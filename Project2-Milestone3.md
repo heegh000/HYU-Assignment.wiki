@@ -90,7 +90,7 @@ func(void* arg)
 {
 
   int ret = (int) arg;
- char* temp;
+  char* temp;
   int addr;
   sleep(10);
   printf(1, "Hello Im func addr: %d\n", &addr);
@@ -195,27 +195,26 @@ main(int argc, char *argv[])
 - **thread_yield** gives CPU to threads in the same thread group.
 
 ```c
-if(myproc() && myproc()->state == RUNNING &&
-    tf->trapno == T_IRQ0+IRQ_TIMER) {
+if(myproc() && myproc()->state == RUNNING && tf->trapno == T_IRQ0+IRQ_TIMER) {
 
-    passti++;
-    addtick(myproc()->mainth->idx, 1);
-    if((myproc()->mainth->level == -1 || myproc()->mainth->level == 0) && passti == HQUANTUM) {
-      addtick(myproc()->mainth->idx, -1);
-      yield();  
-    } 
-    else if(myproc()->mainth->level == 1 && passti == MQUANTUM) {
-      addtick(myproc()->mainth->idx, -1);
-      yield();
-    } 
-    else if(myproc()->mainth->level == 2 && passti == LQUANTUM) {
-      addtick(myproc()->mainth->idx, -1);
-      yield();
-    }	
-	else {
-      thread_yield();
-    }
+  passti++;
+  addtick(myproc()->mainth->idx, 1);
+  if((myproc()->mainth->level == -1 || myproc()->mainth->level == 0) && passti == HQUANTUM) {
+    addtick(myproc()->mainth->idx, -1);
+    yield();  
+  } 
+  else if(myproc()->mainth->level == 1 && passti == MQUANTUM) {
+    addtick(myproc()->mainth->idx, -1);
+    yield();
+  } 
+  else if(myproc()->mainth->level == 2 && passti == LQUANTUM) {
+    addtick(myproc()->mainth->idx, -1);
+    yield();
+  }	
+  else {
+    thread_yield();
   }
+}
 ```
 
 - If there is still time quantum left, **thread_yield** is called every 1 tick.
@@ -234,26 +233,24 @@ thread_scheduler(void)
   struct proc *cur = myproc();
   
   if(cur->mainth->runblenum == 0) {
-	yield_no_thread();
+    yield_no_thread();
   }
- 
   else {
     for(p = cur->nextth; p != cur; p = p->nextth) {
       if(p->state != RUNNABLE)
         continue;
-      
-        
+       
       p->state = RUNNING;
       p->mainth->recentth = p;
       p->mainth->runblenum--;
       mycpu()->proc = p;
-	  switchuvm(p);
+      switchuvm(p);
       swtch(&cur->context, p->context);
-	  return;
+      return;
     }
     if(p == cur &&p->state == RUNNABLE) {
       p->state = RUNNING; 
-	  p->mainth->runblenum--;
+      p->mainth->runblenum--;
       p->mainth->recentth = p;
       mycpu()->proc = p;
     }
@@ -458,7 +455,7 @@ int
 thread_create(thread_t* thread, void* (*start_routine) (void*), void *arg) 
 {
 ...
-for(i = 0; i < NOFILE; i++)
+  for(i = 0; i < NOFILE; i++)
     if(mainth->ofile[i])
       th->ofile[i] = filedup(mainth->ofile[i]);
   th->cwd = idup(mainth->cwd);
@@ -509,19 +506,19 @@ scheduler(void)
       
       if(idx == -1) {
         release(&ptable.lock);
-		    continue;
-	    }
+        continue;
+      }
 ...
   else {
       
     idx = heapdelete();
 
-	  mainth = &ptable.proc[idx];
-	  idx = thread_pick(idx);
+    mainth = &ptable.proc[idx];
+    idx = thread_pick(idx);
     if(idx == -1) {
       release(&ptable.lock);
-		  continue;
-	  }
+      continue;
+    }
 ...
   }
 }
@@ -536,8 +533,8 @@ thread_pick(int idx)
   for(p = recentth->nextth; p != recentth; p = p->nextth) {
     if(p->state == RUNNABLE) {
       mainth->recentth = p;
-	  return p->idx;
-	}
+      return p->idx;
+    }
   }
   
   if(p->state == RUNNABLE) {
