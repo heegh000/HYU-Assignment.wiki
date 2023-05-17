@@ -7,7 +7,7 @@
 # **MLFQ Scheduler Imeplement**
 
 ## **1. Big Picture**
-![P1M1_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/39e993e6-6288-438f-876c-81d3ccf8aa03)
+![P1M2_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/39e993e6-6288-438f-876c-81d3ccf8aa03)
 - I divided the scheduler to three parts.
 1. Pick stage
     
@@ -70,7 +70,7 @@ struct cqueue mlfq[3];
 ## **3. Only RUNNABLE processes**
 
 - Only RUNNABLE processes can exist in the queues.
-![P1M1_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/cb8f34f7-d40f-40bb-840c-20490f083f22)
+![P1M2_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/cb8f34f7-d40f-40bb-840c-20490f083f22)
 - If a SLEEPING processes exists in high level queue, the MLFQ Scheduler must find RUNNABLE processes while repeating enqueue, dequeue. I think this situation has too much Overhead.
 
 ```c
@@ -95,7 +95,7 @@ pickprocmlfq(void)
 
 - Storing only RUNNABLE processes makes it easier for the MLFQ scheduler to pick the next process. If the queue is empty, there is no process to be able to run. So I can quickly pass the queue and go to the next queue.
 
-![P1M1_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/0c2ab1dd-17fe-4914-9534-03a7d8b2fcbf)
+![P1M2_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/0c2ab1dd-17fe-4914-9534-03a7d8b2fcbf)
 
 - Therefore, I enqueues processes in the following situations:
 1. *userinit(), fork()*
@@ -172,7 +172,7 @@ scheduler(void)
 }
 ```
 
-![P1M1_P4](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/aa6e530b-8a99-42c8-94c5-2c2e8095c8be)
+![P1M2_P4](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/aa6e530b-8a99-42c8-94c5-2c2e8095c8be)
 
 
 - I defined a integer variable **passti.** **passti** is incremented by 1 per timer interrupt. It is reset in the scheduler after the switch. If ****passti** doesn’t match with time quantum, the process doesn’t call *yield()* in *trap()*.
@@ -195,8 +195,8 @@ struct proc {
 - There are 2 places where the ticks of the process is incremeted.
 
 
-![P1M1_P5](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a983767e-64aa-4ce4-8fe0-5f3e15edea9f)
-![P1M1_P6](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a1897e42-ee9e-489b-864a-71b3571af1a9)
+![P1M2_P5](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a983767e-64aa-4ce4-8fe0-5f3e15edea9f)
+![P1M2_P6](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a1897e42-ee9e-489b-864a-71b3571af1a9)
 
 
 
@@ -231,7 +231,7 @@ if(ptable.proc[idx].level == 0 && ptable.proc[idx].ticks >= 5) {
 - The scheduler just has to change only the level. Because the process is automatically enqueued to the proper queue when it is RUNNABLE.
     
 
-![P1M1_P7](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/3df25a05-4892-489e-8ffc-286c63ce2860)
+![P1M2_P7](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/3df25a05-4892-489e-8ffc-286c63ce2860)
 
 - There is a exception such as the following situation.
     
@@ -294,7 +294,7 @@ priorityboost(void)
 - I defined integer value **pbcount** to accumulate the difference between time values. When **pbcount** exceeds 100 ticks, the MLFQ Scheduler performs Priority Boost.
 - I think it is safe to perform Priority Boost when there is no RUNNING process. So Priority Boost is performed at the bottom of the for-loop of *scheduler()*.
 
-![P1M1_P8](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/1d490649-3226-4960-b489-f2136d993ede)
+![P1M2_P8](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/1d490649-3226-4960-b489-f2136d993ede)
 
 
 - If **pbcount** is 99 ticks and the MLFQ scheduler picks a process in the low level queue, the process runs for 4ticks and pbcount becomes 103 ticks. Priority Boost is performed when **pbcount** is 103 ticks. Because after the process goes back to scheduler, the MLFQ Scheduler performs Priority Boost at the bottom of the for-loop of *scheduler()*.
@@ -303,7 +303,7 @@ priorityboost(void)
 
 ## **1. Big Picture**
 
-![P1M1_P9](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9fcdae64-d236-4101-a851-7de83902a7b0)
+![P1M2_P9](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9fcdae64-d236-4101-a851-7de83902a7b0)
 
 - Overall structure is similar to the MLFQ Scheduler design, but details are different.
 1. pick stage
@@ -369,7 +369,7 @@ if(ptable.proc[idx].state == RUNNABLE) {
 - When the process becomes RUNNABLE such as *wakeup(), kill()* etc, the pass value is initialized to the current minimum values.
     
 
-![P1M1_P10](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/6683fff0-1194-4610-96f1-3c95f9a5cca9)
+![P1M2_P10](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/6683fff0-1194-4610-96f1-3c95f9a5cca9)
 
 - If the prcoess calls *yield()* and goes back to scheudler, the pass value is incremented by stride.
 - In the above case, I think ① is more efficient than ②. Buecasue suppose that there is a process which has 70 % tickets and calls only *yield().* If I choose ②, that is a waste of CPU resources.
@@ -378,12 +378,12 @@ if(ptable.proc[idx].state == RUNNABLE) {
 
 - Only RUNNABLE processes can exist in the minimum heap like the MLFQ Scheduler design.
 
-![P1M1_P11](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/0a30e6ea-d2b4-4ebb-b475-3a334194df58)
+![P1M2_P11](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/0a30e6ea-d2b4-4ebb-b475-3a334194df58)
 
 - If a SLEEPING process has a minimum pass value. the Stride Scheduler will pick the process. Although the process won’t run, but its pass value should be incremented by its stride. If not, the Stride Scheduler will pick the process again and again. I think this is a not intuitive design.
 - To uniform with the MLFQ Scheduler design, Only RUNNABLE processes can exist in minimum heap, and SLEEPING processes is inserted when they become RUNNABLE.
     
-![P1M1_P12](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/5730f0b2-c43f-4f17-b4df-1b40fd5b55ee)
+![P1M2_P12](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/5730f0b2-c43f-4f17-b4df-1b40fd5b55ee)
     
 - Therefore, I insert processes in following situations:
 1. MLFQ Scheduler after *yield()*
@@ -457,7 +457,7 @@ set_cpu_share(int reqtickets)
 
 ## **1. Big Picture**
 
-![P1M1_P13](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c5ad8a75-999c-4354-8f08-b1d054376222)
+![P1M2_P13](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c5ad8a75-999c-4354-8f08-b1d054376222)
 
 
 - My Scheduler has 2 branch that are MLFQ Scheduler and the Stride Scheduler
@@ -503,7 +503,7 @@ scheduler(void)
 
 - If there is no process in the queue of MLFQ, the pass value of MLFQ is incremented by its stride per  a tick not loops. If the pass value isn’t incremented, it is always minimum value and scheduler can’t pick a next process to run and just pick the MLFQ Scheduler.
     
-![P1M1_P14](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9a588643-1c3e-4b64-9182-f106141d8775)
+![P1M2_P14](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9a588643-1c3e-4b64-9182-f106141d8775)
 
 
     
@@ -513,8 +513,8 @@ scheduler(void)
 
 ## **3. Time Quantum**
 
-![P1M1_P15](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7e764cb9-c53a-4425-88a4-04d9a9e4e197)
-![P1M1_P16](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c2ab4b05-1655-44cc-93d9-3b61c342e522)
+![P1M2_P15](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7e764cb9-c53a-4425-88a4-04d9a9e4e197)
+![P1M2_P16](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c2ab4b05-1655-44cc-93d9-3b61c342e522)
 
 - Default time quantum of the Stride Scheduler is 1 tick.
 - But If the pass value of the MLFQ is minimum and a process in the queue of MLFQ is picked, time quantum follows the rule of MLFQ.
@@ -525,8 +525,8 @@ scheduler(void)
 
 ## **4. Tickets don’t mean Actual Time.**
 
-![P1M1_P17](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/24bcc266-dfe1-41b3-963e-be1824c097ca)
-![P1M1_P18](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/48aa9da6-968c-4f7b-93e7-a05a7879ecfa)
+![P1M2_P17](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/24bcc266-dfe1-41b3-963e-be1824c097ca)
+![P1M2_P18](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/48aa9da6-968c-4f7b-93e7-a05a7879ecfa)
 
 - Tickets represents the CPU resources that a process has. But I think tickets don’t guarantee the actual time the process runs.
 - Suppose that a process has tickets and the process calls only *yield().* If the process is guaranteed the actual time, It repeatedly calls *yield().* So I increment the pass value of the process calling *yield()* before the timer interrupt.
@@ -543,19 +543,19 @@ scheduler(void)
 - In theory, the loops ratio of each queue should be 5:10:85 and the result is similar to that.
 - Because the time quantum of the high level is 5 ticks, the middle is 10 ticks, and the rest is the low level. And priority boost happens every 100ticks (actually in my design it can be 103ticks)
 
-![P1M1_P19](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b29c20a6-f949-43ee-b632-a1c3d46c3ecc)
+![P1M2_P19](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b29c20a6-f949-43ee-b632-a1c3d46c3ecc)
 
 2. Two processes(MLFQ_LEVCNT)
 
 - In theory, the loops ratio of each queue should be 10:20:70 and the result is similar to that.
 
-![P1M1_P20](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d8b3a0b6-61f9-4e6c-8473-77c1c4738055)
+![P1M2_P20](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d8b3a0b6-61f9-4e6c-8473-77c1c4738055)
 
 3. Two processes(MLFQ_NONE ,MLFQ_LEVCNT)
 
 - In theory, the loops ratio of each process should be same but the result isn't similar to that. The reason I think is that LEVCNT option calls *getlev()* every loops and This has overhead.
 
-![P1M1_P21](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7619ce4d-2a31-43fb-ad01-b0172aca26d8)
+![P1M2_P21](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7619ce4d-2a31-43fb-ad01-b0172aca26d8)
 
 
 4. Seven processes(MLFQ_LEVCNT)
@@ -564,7 +564,7 @@ scheduler(void)
 - Becuase the first time a process can run in the low level queue is 105 ticks but Priority Boost happens every 100ticks.
 - It's hard to check the output, but there is no loops in the low level queue.
 
-![P1M1_P22](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d34ffdf4-a857-4ed1-ae25-acf42975a124)
+![P1M2_P22](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d34ffdf4-a857-4ed1-ae25-acf42975a124)
 
 
 5. One process(MLFQ_YIELD_LEVCNT)
@@ -574,23 +574,23 @@ scheduler(void)
 - But I expected the number of the high level is 45~50, and middle is 90~100. the result isn't.
 - I got to know roughly that Priority Boost only happens 8 times in 1000 ticks, but I haven't find out the exact reason yet.
 
-![P1M1_P23](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d08851a4-c54d-43d2-a488-20015175a835)
+![P1M2_P23](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d08851a4-c54d-43d2-a488-20015175a835)
 
 6. There processes(5% tickets, 15% tickets, MLFQ_NONE)
 
 - *test_stride* and *test_mlfq* (NONE option) have almost the same structure that just loop
 - In theory, the loops ratio of each process should be 5 (5% tickets) : 15( 15% tickets): 80(MLFQ) and the result is similar to that. Because the MLFQ Scheduler has 80 tickets.
 
-![P1M1_P24](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b34f5fec-98a2-432c-b4b1-97435c792c7b)
+![P1M2_P24](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b34f5fec-98a2-432c-b4b1-97435c792c7b)
 
 7. Three processes(5% tickets, 15% tickets, MLFQ_YIELD)
 
 - In my design, the loops of the process that calls only *yield()* should be very small and others should be normal. The result is similar to that.
 - Because the tickets don't guarantee the actual time, if the process calls only *yield()* although the MLFQ scheduler has 80 ticket.
 
-![P1M1_P25](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/82472542-0243-406f-9322-d6d04ba2d51b)
+![P1M2_P25](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/82472542-0243-406f-9322-d6d04ba2d51b)
 
 
 8. Defualt test
 
-![P1M1_P26](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a055f09e-0893-4230-a4f7-603b52c01f36)
+![P1M2_P26](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/a055f09e-0893-4230-a4f7-603b52c01f36)
