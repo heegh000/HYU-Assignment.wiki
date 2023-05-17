@@ -87,25 +87,27 @@ int
 filewrite(struct file *f, char *addr, int n)
 {
 ...
-    while(i < n){
-      int n1 = n - i;
-      if(n1 > max)
-        n1 = max;
+  while(i < n){
+    int n1 = n - i;
+    if(n1 > max)
+      n1 = max;
 
-      begin_op();
-      ilock(f->ip);
-      if ((r = writei(f->ip, addr + i, f->off, n1)) > 0)
-        f->off += r;
-      iunlock(f->ip);
-      end_op();
+    begin_op();
+    ilock(f->ip);
+    if ((r = writei(f->ip, addr + i, f->off, n1)) > 0)
+      f->off += r;
+      
+    iunlock(f->ip);
+    end_op();
 
-      if(r < 0)
-        break;
-      if(r != n1)
-        panic("short filewrite");
-      i += r;
-    }
-    return i == n ? n : -1;
+    if(r < 0)
+      break;
+    if(r != n1)
+      panic("short filewrite");
+
+    i += r;
+  }
+  return i == n ? n : -1;
 ...
 }
 ```
@@ -129,8 +131,8 @@ filewrite(struct file *f, char *addr, int n)
 int
 fileread(struct file *f, char *addr, int n) {
 ...
-    if((r = readi(f->ip, addr, f->off, n)) > 0)
-      f->off += r;
+  if((r = readi(f->ip, addr, f->off, n)) > 0)
+    f->off += r;
  ...
 }
 
@@ -138,7 +140,7 @@ fileread(struct file *f, char *addr, int n) {
 int
 filepread(struct file *f, void* addr, int n, int off) {
 ...
-    r = readi(f->ip, addr, off, n);
+  r = readi(f->ip, addr, off, n);
 ...
 }
 ```
@@ -153,8 +155,8 @@ filepread(struct file *f, void* addr, int n, int off) {
 int
 filewrite(struct file *f, char *addr, int n) {
 ...
-      if ((r = writei(f->ip, addr + i, f->off, n1)) > 0)
-        f->off += r;
+  if ((r = writei(f->ip, addr + i, f->off, n1)) > 0)
+    f->off += r;
 ...
 }
 
@@ -162,8 +164,8 @@ filewrite(struct file *f, char *addr, int n) {
 int
 filepwrite(struct file *f, void* addr, int n, int off) {
 ...
-      if((r = writei_p(f->ip, addr + i, cur_off, n1)) > 0)
-        cur_off += r;
+  if((r = writei_p(f->ip, addr + i, cur_off, n1)) > 0)
+    cur_off += r;
 ...
 }
 ```
@@ -194,7 +196,7 @@ writei(struct inode *ip, char *src, uint off, uint n) {
 //writei_p
 int
 writei_p(struct inode *ip, char *src, uint off, uint n) {
-  ...
+...
   if(off + n < off)   // Condition (off > ip->size) is removed
     return -1;
   if(off + n > MAXFILE*BSIZE)
