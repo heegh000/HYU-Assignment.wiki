@@ -1,6 +1,6 @@
 # Proejct 1
-- 구현 전 디자인, [Milestone 1](https://github.com/heegh000/HYU-Operating-Systems/wiki/Project1-Milestone1)
-- 구현 후 리포트, [Milestone 2](https://github.com/heegh000/HYU-Operating-Systems/wiki/Project1-Milestone2)
+- 구현 전 디자인: [Milestone 1](https://github.com/heegh000/HYU-Operating-Systems/wiki/Project1-Milestone1)
+- 구현 후 리포트: [Milestone 2](https://github.com/heegh000/HYU-Operating-Systems/wiki/Project1-Milestone2)
 
 # Proejct 2
 - 구현 전 디자인: [Milestone 1](https://github.com/heegh000/HYU-Operating-Systems/wiki/Project2-Milestone1)
