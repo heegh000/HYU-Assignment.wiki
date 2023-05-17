@@ -427,8 +427,8 @@ set_cpu_share(int reqtickets)
   int sum = sumtickets + reqtickets - proctickets;
 
   if(sum > 80) {
-      release(&ptable.lock);
-      return -1;
+    release(&ptable.lock);
+    return -1;
   }
 
   if(proctickets) {
