@@ -26,21 +26,21 @@
 ## Single Indirect Block
 
 ```c
-  bn -= NDIRECT;
+bn -= NDIRECT;
 
-  if(bn < NINDIRECT){
-    // Load indirect block, allocating if necessary.
-    if((addr = ip->addrs[NDIRECT]) == 0)
-      ip->addrs[NDIRECT] = addr = balloc(ip->dev);
-    bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-    if((addr = a[bn]) == 0){
-      a[bn] = addr = balloc(ip->dev);
-      log_write(bp);
-    }
-    brelse(bp);
-    return addr;
+if(bn < NINDIRECT){
+  // Load indirect block, allocating if necessary.
+  if((addr = ip->addrs[NDIRECT]) == 0)
+    ip->addrs[NDIRECT] = addr = balloc(ip->dev);
+  bp = bread(ip->dev, addr);
+  a = (uint*)bp->data;
+  if((addr = a[bn]) == 0){
+    a[bn] = addr = balloc(ip->dev);
+    log_write(bp);
   }
+  brelse(bp);
+  return addr;
+}
 ```
 
 - The address of the data block corresponding to the block number from INDIRECT to DIRECT + 128 - 1 is stored in the single indirect block.
@@ -104,33 +104,33 @@ single_to_data = (bn % NDINDIRECT) % NINDIRECT;
 
 ```c
  
-  if(bn < NDINDIRECT) {
-    if((addr = ip->addrs[NDIRECT + 1]) == 0)
-      ip->addrs[NDIRECT + 1] = addr = balloc(ip->dev);
-    
-    double_to_single = bn / NINDIRECT;
-    single_to_data = bn % NINDIRECT;    
+if(bn < NDINDIRECT) {
+  if((addr = ip->addrs[NDIRECT + 1]) == 0)
+    ip->addrs[NDIRECT + 1] = addr = balloc(ip->dev);
+  
+  double_to_single = bn / NINDIRECT;
+  single_to_data = bn % NINDIRECT;    
 
-    bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-    
-    if((addr = a[double_to_single]) == 0) {
-      a[double_to_single] = addr = balloc(ip->dev);
-      log_write(bp);
-    }
-    brelse(bp);
-
-    bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-
-    if((addr = a[single_to_data]) == 0) {
-      a[single_to_data] = addr = balloc(ip->dev);
-      log_write(bp);
-    }
-    brelse(bp);
-
-    return addr;
+  bp = bread(ip->dev, addr);
+  a = (uint*)bp->data;
+  
+  if((addr = a[double_to_single]) == 0) {
+    a[double_to_single] = addr = balloc(ip->dev);
+    log_write(bp);
   }
+  brelse(bp);
+
+  bp = bread(ip->dev, addr);
+  a = (uint*)bp->data;
+
+  if((addr = a[single_to_data]) == 0) {
+    a[single_to_data] = addr = balloc(ip->dev);
+    log_write(bp);
+  }
+  brelse(bp);
+
+  return addr;
+}
 ```
 
 - The basic implementation is similar to a single indirect block. If there is no corresponding block, it is allocated by using *balloc*
@@ -143,38 +143,38 @@ single_to_data = (bn % NDINDIRECT) % NINDIRECT;
 
 ```c
 if(bn < NTINDIRECT) {
-    if((addr = ip->addrs[NDIRECT + 2]) == 0)
-      ip->addrs[NDIRECT + 2] = addr = balloc(ip->dev);
+  if((addr = ip->addrs[NDIRECT + 2]) == 0)
+    ip->addrs[NDIRECT + 2] = addr = balloc(ip->dev);
     
-    triple_to_double = bn / NDINDIRECT;
-    double_to_single = (bn % NDINDIRECT) / NINDIRECT;
-    single_to_data = (bn % NDINDIRECT) % NINDIRECT;   
+  triple_to_double = bn / NDINDIRECT;
+  double_to_single = (bn % NDINDIRECT) / NINDIRECT;
+  single_to_data = (bn % NDINDIRECT) % NINDIRECT;   
  
-    bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-    if((addr = a[triple_to_double]) == 0) {
-      a[triple_to_double] = addr = balloc(ip->dev);
-      log_write(bp);
-    }
-    brelse(bp);
-
-    bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-    if((addr = a[double_to_single]) == 0) {
-      a[double_to_single] = addr = balloc(ip->dev);
-      log_write(bp);
-    }
-    brelse(bp);
-
-    bp = bread(ip->dev, addr);
-    a = (uint*)bp->data;
-    if((addr = a[single_to_data]) == 0) {
-      a[single_to_data] = addr = balloc(ip->dev);
-      log_write(bp);
-    }
-    brelse(bp);
-    return addr;
+  bp = bread(ip->dev, addr);
+  a = (uint*)bp->data;
+  if((addr = a[triple_to_double]) == 0) {
+    a[triple_to_double] = addr = balloc(ip->dev);
+    log_write(bp);
   }
+  brelse(bp);
+
+  bp = bread(ip->dev, addr);
+  a = (uint*)bp->data;
+  if((addr = a[double_to_single]) == 0) {
+    a[double_to_single] = addr = balloc(ip->dev);
+    log_write(bp);
+  }
+  brelse(bp);
+
+  bp = bread(ip->dev, addr);
+  a = (uint*)bp->data;
+  if((addr = a[single_to_data]) == 0) {
+    a[single_to_data] = addr = balloc(ip->dev);
+    log_write(bp);
+  }
+  brelse(bp);
+  return addr;
+}
 ```
 
 - The basic implementation is similar to a single indirect block. If there is no corresponding block, it is allocated by using *balloc*
@@ -187,24 +187,24 @@ if(bn < NTINDIRECT) {
 ## Deallocate Direct block and Single Indirect Block
 
 ```c
-  for(i = 0; i < NDIRECT; i++){
-    if(ip->addrs[i]){
-      bfree(ip->dev, ip->addrs[i]);
-      ip->addrs[i] = 0;
-    }
+for(i = 0; i < NDIRECT; i++){
+  if(ip->addrs[i]){
+    bfree(ip->dev, ip->addrs[i]);
+    ip->addrs[i] = 0;
   }
+}
 
-  if(ip->addrs[NDIRECT]){
-    bp = bread(ip->dev, ip->addrs[NDIRECT]);
-    a = (uint*)bp->data;
-    for(j = 0; j < NINDIRECT; j++){
-      if(a[j])
-        bfree(ip->dev, a[j]);
-    }
-    brelse(bp);
-    bfree(ip->dev, ip->addrs[NDIRECT]);
-    ip->addrs[NDIRECT] = 0;
+if(ip->addrs[NDIRECT]){
+  bp = bread(ip->dev, ip->addrs[NDIRECT]);
+  a = (uint*)bp->data;
+  for(j = 0; j < NINDIRECT; j++){
+    if(a[j])
+      bfree(ip->dev, a[j]);
   }
+  brelse(bp);
+  bfree(ip->dev, ip->addrs[NDIRECT]);
+  ip->addrs[NDIRECT] = 0;
+}
 ```
 
 - Direct blocks are just freed.
@@ -214,80 +214,80 @@ if(bn < NTINDIRECT) {
 ## Deallocate Doubly/Triple Indirect Block
 
 ```c
-  //Deallocate Doubly Indirect Block.
-  if(ip->addrs[NDIRECT + 1]) {
-    d_bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
-    d_a = (uint*) d_bp->data;
-  
-    //Search for single indirect blocks.
-    for(i = 0; i < NINDIRECT; i++) {
-      //If there is single indirect block
-      if(d_a[i]) {
-        // Read the single indirecte block
-        bp = bread(ip->dev, d_a[i]);
-        a = (uint*) bp->data;
+//Deallocate Doubly Indirect Block.
+if(ip->addrs[NDIRECT + 1]) {
+  d_bp = bread(ip->dev, ip->addrs[NDIRECT + 1]);
+  d_a = (uint*) d_bp->data;
 
-        // Search for data blocks.
-        for(j = 0; j < NINDIRECT; j++) {
-          //If there is data block, it will be freed
-          if(a[j])
-            bfree(ip->dev, a[j]);
-        }
-        brelse(bp);
-        //The single indirect block is freed Because all data blocks in this block are freed
-        bfree(ip->dev, d_a[i]);
+  //Search for single indirect blocks.
+  for(i = 0; i < NINDIRECT; i++) {
+    //If there is single indirect block
+    if(d_a[i]) {
+      // Read the single indirecte block
+      bp = bread(ip->dev, d_a[i]);
+      a = (uint*) bp->data;
+
+      // Search for data blocks.
+      for(j = 0; j < NINDIRECT; j++) {
+        //If there is data block, it will be freed
+        if(a[j])
+          bfree(ip->dev, a[j]);
       }
+      brelse(bp);
+      //The single indirect block is freed Because all data blocks in this block are freed
+      bfree(ip->dev, d_a[i]);
     }
-    
-    brelse(d_bp);
-    //The doubly indirect block is freed Because all single indirect blocks and data blocks is freed.
-    bfree(ip->dev, ip->addrs[NDIRECT + 1]);
-    ip->addrs[NDIRECT + 1] = 0;
   }
-
-  //Deallocate Triple Indirect Block.
-  if(ip->addrs[NDIRECT + 2]) {
-    t_bp = bread(ip->dev, ip->addrs[NDIRECT + 2]);
-    t_a = (uint*) t_bp->data;
-    //Search for doubly indirect blocks
-    for(i = 0; i < NINDIRECT; i++) {
-      //If there is doubly indirect block
-      if(t_a[i]) {
-        //Read the doubly indirect block.
-        d_bp = bread(ip->dev, t_a[i]);
-        d_a = (uint*)d_bp->data;
   
-         //Search for single indirect blocks.
-        for(j = 0; j < NINDIRECT; j++) {
-          //if there is  single indirect block
-          if(d_a[j]) {
-            //REad the single indirect block
-            bp = bread(ip->dev, d_a[j]);
-            a = (uint*)bp->data;
-            //Search for data blocks.
-            for(k = 0; k < NINDIRECT; k++) {
-              //If there is data blocks, it will be freed.
-              if(a[k])
-                bfree(ip->dev,a[k]);
-            }
+  brelse(d_bp);
+  //The doubly indirect block is freed Because all single indirect blocks and data blocks is freed.
+  bfree(ip->dev, ip->addrs[NDIRECT + 1]);
+  ip->addrs[NDIRECT + 1] = 0;
+}
 
-            brelse(bp);
-            //The single indirect block is freed Because all data blocks in this block are freed.
-            bfree(ip->dev, d_a[j]);
+//Deallocate Triple Indirect Block.
+if(ip->addrs[NDIRECT + 2]) {
+  t_bp = bread(ip->dev, ip->addrs[NDIRECT + 2]);
+  t_a = (uint*) t_bp->data;
+  //Search for doubly indirect blocks
+  for(i = 0; i < NINDIRECT; i++) {
+    //If there is doubly indirect block
+    if(t_a[i]) {
+      //Read the doubly indirect block.
+      d_bp = bread(ip->dev, t_a[i]);
+      d_a = (uint*)d_bp->data;
+
+        //Search for single indirect blocks.
+      for(j = 0; j < NINDIRECT; j++) {
+        //if there is  single indirect block
+        if(d_a[j]) {
+          //REad the single indirect block
+          bp = bread(ip->dev, d_a[j]);
+          a = (uint*)bp->data;
+          //Search for data blocks.
+          for(k = 0; k < NINDIRECT; k++) {
+            //If there is data blocks, it will be freed.
+            if(a[k])
+              bfree(ip->dev,a[k]);
           }
 
-        }        
-        brelse(d_bp);
-        //The doubly indirect blocks is freed Because all single indirect blocks in this block is freed.
-        bfree(ip->dev, t_a[i]);
-      }
-    }
+          brelse(bp);
+          //The single indirect block is freed Because all data blocks in this block are freed.
+          bfree(ip->dev, d_a[j]);
+        }
 
-    brelse(t_bp);
-    //The triple indirect blocks is freed Because all doubly indirect blocks in this block is freed
-    bfree(ip->dev, ip->addrs[NDIRECT + 2]);
-    ip->addrs[NDIRECT + 2] = 0;
+      }        
+      brelse(d_bp);
+      //The doubly indirect blocks is freed Because all single indirect blocks in this block is freed.
+      bfree(ip->dev, t_a[i]);
+    }
   }
+
+  brelse(t_bp);
+  //The triple indirect blocks is freed Because all doubly indirect blocks in this block is freed
+  bfree(ip->dev, ip->addrs[NDIRECT + 2]);
+  ip->addrs[NDIRECT + 2] = 0;
+}
 ```
 
 - The basic implementation is similar to deallocate a single indirect block.
