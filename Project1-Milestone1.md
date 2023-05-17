@@ -1,11 +1,11 @@
 # 1. Stride Scheduling Analysis
 
-### 1. Introduction
+## Introduction
 
 The purpose of Stride Scheduling is to guarantee a specific amount of CPU resources to each process.
 Therefore, turnaround time and response time are not considered.
 
-### 2. Core Idea
+## Core Idea
 
 Stride Scheduling represents the CPU resources of each process as tickets.
 User process can receive tickets by calling system call.
@@ -23,13 +23,13 @@ In this way, processes can be guaranteed the CPU resources that they have reques
 
 # 2. MLFQ Scheduling Analysis
 
-### 1. Introduction
+## Introduction
 
 The purpose of MLFQ Scheduling is to optimize turnaround time and response time.
 PSJF needs to know the runtime of the process, but in reality there is a limit.
 Therefore, MLFQ Scheduler predicts the future based on past behaviors of a process.
 
-### 2. Core Idea
+## Core Idea
 
 MLFQ Scheduler has a number of queues that have their own different priorities.
 MLFQ Scheduler searches inside the queue of the highest priority level, and if there is a process in the queue, it selects that process.
@@ -42,7 +42,7 @@ The priority of each process is determined according to the following rule.
 
 # 3. Combining Stride Scheduling and MLFQ Scheduling
 
-### 1. Introduction
+## Introduction
 
 The core idea of combining Stride Scheduling and MLFQ Scheduling is to view the MLFQ Scheduler as one process.
 Stride Scheduler is treated as an overall scheduler, and MLFQ Scheduler is treated as a scheduler for scheduling processes that don't request tickets.
@@ -51,7 +51,7 @@ Therefore, we will implement Stride Scheduler and MLFQ Scheduler.
 MLFQ Scheduler schedules the processes that don't request tickets.
 Stride Scheduler schedules the processes that request tickets and MLFQ Scheduler.
 
-### 2. Detailed Cases
+## Detailed Cases
 
 1. Case 1: processes that don't request tickets
 That processes enter MLFQ Scheduler's the queue of the highest priority level.
@@ -69,7 +69,7 @@ Then this processes follow MLFQ Scheduling.
 
 # 4. Stride Scheduling Implement Plan
 
-### 1. Introduction
+## Introduction
 
 I tried to implement Min Heap using pointers. But malloc() function was not available in xv6, so I had to modify the plan.
 
@@ -77,7 +77,7 @@ I will implement Stride Scheduler using array.
 I will check the index of the process calling set_cpu_share() that request tickets calling set_cpu_share() in the proc array.
 The min heap is constructed based on pass value. The min heap stores the index of the process in the proc array.
 
-### 2. How it works
+## How it works
 
 Here is an overview of how Stride Scheduler works
 
@@ -87,12 +87,12 @@ Here is an overview of how Stride Scheduler works
 4. If new process request tickets, Stride Scheduler initializes the pass value of the new process to the minimum value of other processes.
 5. If the process is terminated, the process is deleted from the min heap.
 
-### 3. Exception handling of set_cpu_share
-#### 1. Normal case
+## Exception handling of set_cpu_share
+### 1. Normal case
 If a process calls set_cpu_share function, Stride Scheduler gives tickets to the process.
 In normal cases, the process leaves MLFQ Scheduler and Stride Scheduler schedules the process.
 
-#### 2. Exception case
+### 2. Exception case
 
 Case 1: Process requests 100% CPU share.
 
@@ -102,7 +102,7 @@ Case 3: After adding the request of the process, the total of tickets of proesse
 
 Case 4: After adding the request of the process, the total is more than 100%.
 
-#### 3. Solution
+### 3. Solution
 
 In Case 1, it should be rejected by Stride Scheduler.
 
@@ -115,7 +115,7 @@ If the total of tickets of proesseses is less than 80%, Stride Scheduler gives t
 
 In Case 4, I will deal with similarly to case 3
 
-### 4. Problems and Solutions
+## Problems and Solutions
 
 I have problems while I am planning the implement of Stride Scheduler.
 
@@ -136,7 +136,7 @@ If pass values of A, B is modifed 0, It is unfair to process B.
 
 # 5. MLFQ Scheduling Implement Plan
 
-### 1. Introduction
+## Introduction
 
 I tried to implement skip list using pointers. But malloc() function was not available in xv6, so I had to modify the plan.
 
@@ -144,7 +144,7 @@ I will implement MLFQ Scheduler using array.
 I will make three circular queues of different priority level(high, middle, low).
 Elements of circular queues are the index of the process in the proc array.
 
-### 2. How it works
+## How it works
 
 Here is an overview of how MLFQ Scheduler works
 
@@ -160,14 +160,14 @@ In that moment, we check the index of the RUNNABLE process in the proc array.
 
 MFLQ Scheduler checks how long the process has run and enqueues the process in the proper queue.
 
-### 3. Priority Boost
+## Priority Boost
 
 In the case that there are many process in the queue of high priority level, the processes in the queue of low priority level are hard to be selected by MLFQ Scheduler.
 So I have to select Priority Boost.  When time interrupt that triggers Priority Boost occurs, MLFQ Scheduler move the processes of the queue of low priority level to the queue of high priority level.
 
 # 6. What I have to solve
 
-### 1. Implement part
+## Implement part
 
 1. In MLFQ Scheduler, Each queue has a different time slice.
 Assume that MLFQ Scheduler selects a process from the queue of middle priority level.
@@ -177,7 +177,7 @@ So I should think about a method that ignore next timer interrupt and respond to
 2. When a timer interrupt that comes specific period occurs, MLFQ Scheduler performs Priority Boost.
 I should think about a method that distinguish the timer interrupt occurs Priority Boost.
 
-### 2. Design part
+## Design part
 
 If the process exceeds the allotment in the queue, MFLQ Scheduler move the process to the queue of next priority level.
 But I have no way to know how long user process actually has run.
