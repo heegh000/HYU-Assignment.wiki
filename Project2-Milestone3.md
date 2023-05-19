@@ -365,9 +365,9 @@ clear_thread(int idx) {
 1. If one of the threads calls *fork*, additional *fork* is **prevented**
 2. Copy all threads, but only **forked** child thread can run.
 3. If *wait* is called, thread group with the thread that called *wait* can’t run.
-- I think 1. is wrong, because there may be programs that need to call fork multiple times (ex test_scheduler).
-- 2. has no reason to copy other threads.
-- In 3. If a timer interrupt occurs between *fork* and *wait*, a case similar to the above may occur. It also increases the possibility of orphan processes.
+- I think 1 is wrong, because there may be programs that need to call fork multiple times (ex test_scheduler).
+- 2 has no reason to copy other threads.
+- In 3 If a timer interrupt occurs between *fork* and *wait*, a case similar to the above may occur. It also increases the possibility of orphan processes.
 - I didn’t know the exact meaning of copying all threads when *fork* is called and didn’t find the solution, so I implemented *fork* similarly to pthread. The penalty for this is unavoidable.
 
 ## Exec
