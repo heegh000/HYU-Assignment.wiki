@@ -112,19 +112,20 @@ struct thread {
 - I will Implement **thtable** simliar to ptable. **thtable** contains *struct thread* array like *struct proc proc[NPROC].*
 - I'm considering between 2 designs.
 
-![P2M1_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/231ae7e4-bb03-4ddf-b330-7d4d8079a5a6)
-
+![238817821-231ae7e4-bb03-4ddf-b330-7d4d8079a5a6](https://github.com/heegh000/HYU-Assignment/assets/108382134/4611f9ef-56c1-44c2-8a48-44e9b477af92)
 
 1. I will define **thtable** as a global variable. The way to access **thtable**is index that are stored in *struct proc.* I will add index of main thread and index of most recently run thread to the member of  *struct proc.*  After accessing **thtable**, I will uses the next_th_idex to access the next theead.
 
-![P2M1_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/1494d53d-54f4-45f5-b97d-9b72d78b2784)
+![238825606-1494d53d-54f4-45f5-b97d-9b72d78b2784](https://github.com/heegh000/HYU-Assignment/assets/108382134/a417aa27-7abc-4502-a8f6-4d24c227eee9)
 
 2. *struct proc* has a thtable as a member. The main thread uses the member of *struct proc* as before. Other threads ues the member of struct thread. Advantage of this design is that single thread process act as before. Because I don't modified *struct proc*
 
 ## Stack allocation
 
-![P2M1_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/07afe7ea-0c64-4ae3-a6e3-c4621d1e1311)
-![P2M1_P4](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/196d4384-3546-4c3e-90b1-6c657bb76828)
+![238825635-07afe7ea-0c64-4ae3-a6e3-c4621d1e1311](https://github.com/heegh000/HYU-Assignment/assets/108382134/06c3ae50-c1ec-445d-be47-38b92e578a7b)
+![238825639-196d4384-3546-4c3e-90b1-6c657bb76828](https://github.com/heegh000/HYU-Assignment/assets/108382134/1fefaf95-888b-4c68-b77b-cb71c9dcac49)
+
+
 
 - Each thread has own each user stack and kernel stack.
 - So I will implement **stack space list** to find alreay allocated but unused stack spaces.
@@ -207,15 +208,14 @@ struct thread {
 
 ### 1. Heap
 
-![P2M1_P5](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/f7993396-572d-42b4-ac0d-ad1957356574)
+![238825854-f7993396-572d-42b4-ac0d-ad1957356574](https://github.com/heegh000/HYU-Assignment/assets/108382134/ecc5fe68-9915-409a-a258-61bca6939cab)
 
 - xv6 doesn’t allocate any heap memory upfront
 - When user process calls malloc() existing in umalloc.c, xv6 increment new pages from the top of the current memory.
 - Stacks may not be contiguous. I need a solution for this.
 
 ### 2. Stack Space List
-
-![P2M1_P6](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9078611c-df3f-4d02-8175-4b290f4c84e0)
+![238825862-9078611c-df3f-4d02-8175-4b290f4c84e0](https://github.com/heegh000/HYU-Assignment/assets/108382134/9f54cb31-5747-46ee-8b6e-d0015c395a6f)
 
 - To find unused stack spaces, I must implement the **stack space list**.
 - But I can’t use dynamic allocation, so I must consider how to implement it.
