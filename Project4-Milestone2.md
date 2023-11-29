@@ -216,9 +216,10 @@ writei_p(struct inode *ip, char *src, uint off, uint n) {
 - This is because the two functions read or write based on the offset of the file, and update the offset of the file atomically.
 - However, in the case of *filepread* and *filepwrite*, race condition can occur because the function has a local offset.
 - To prevent race condition, I used rwlock for *pread* and *pwrite*
-![P4M2_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b5a5955d-86ea-4a2f-aa16-475f87e8331d)
-![P4M2_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/2a85ef76-701a-45ff-a16f-e21a1294d34f)
-![P4M2_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/945ed9d6-1c98-4fa9-9e36-d4d51d63d3dc)
+
+![238833154-b5a5955d-86ea-4a2f-aa16-475f87e8331d](https://github.com/heegh000/HYU-Assignment/assets/108382134/99c91502-9e21-46a6-99c4-3a592d78a00e)
+![238833173-2a85ef76-701a-45ff-a16f-e21a1294d34f](https://github.com/heegh000/HYU-Assignment/assets/108382134/e32e694d-d60e-418f-8252-1ce31d0dee37)
+![238833199-945ed9d6-1c98-4fa9-9e36-d4d51d63d3dc](https://github.com/heegh000/HYU-Assignment/assets/108382134/86dd7a8f-5963-4d8a-bedd-90078aa238d6)
 
 
 ## thread_safe_guard
