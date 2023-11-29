@@ -136,7 +136,8 @@ if(bn < NDINDIRECT) {
 - The basic implementation is similar to a single indirect block. If there is no corresponding block, it is allocated by using *balloc*
 - Please refer to the picture for detailed explanation.
 
-![P4M1_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/2a6e83e5-7476-4542-b30b-d6f926a677c8)
+![238831132-2a6e83e5-7476-4542-b30b-d6f926a677c8](https://github.com/heegh000/HYU-Assignment/assets/108382134/89789371-15ce-4188-8ea4-ed330ea8705f)
+
 
 
 ## Triple Indirect Block
@@ -179,11 +180,11 @@ if(bn < NTINDIRECT) {
 
 - The basic implementation is similar to a single indirect block. If there is no corresponding block, it is allocated by using *balloc*
 - Please refer to the picture for detailed explanation.
-![P4M1_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/e6fb6309-1a23-4993-a4e2-92fcd6aac5fb)
+
+![238831621-e6fb6309-1a23-4993-a4e2-92fcd6aac5fb](https://github.com/heegh000/HYU-Assignment/assets/108382134/6a35018c-2902-42c5-abdb-d4aec29432a4)
 
 
 # Step C. Deallocate Doubly/Triple Indirect Block
-
 ## Deallocate Direct block and Single Indirect Block
 
 ```c
