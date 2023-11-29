@@ -46,7 +46,8 @@
 
 ### 4. Writer Starvation
 
-![P3M1_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/67dad835-9ba1-46c4-9271-2b3b760ac183)
+![238829429-67dad835-9ba1-46c4-9271-2b3b760ac183](https://github.com/heegh000/HYU-Assignment/assets/108382134/377b7a7f-8a54-4de5-ba0a-b29d342e1539)
+
 
 - If there are many readers and few writers, it is difficult for writers to access the critical section.
 - This problem is called writer starvation, and it can be solved by guaranteeing the order in which try to access the critical section.
@@ -379,9 +380,11 @@ rwlock_acquire_readlock(rwlock_t *rwlock)
   return 0;
 }
 ```
-![P3M1_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/d4fa323e-64b9-4665-9c4d-f5b00bd0878b)
-![P3M1_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b4be491f-1b28-4136-aa3e-de271161a47a)
-![P3M1_P4](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/26c677a5-1110-43d1-8108-05136af29768)
+![238830272-d4fa323e-64b9-4665-9c4d-f5b00bd0878b](https://github.com/heegh000/HYU-Assignment/assets/108382134/4efedb47-6c5e-4771-89ec-41f8d206dfa7)
+![238830278-b4be491f-1b28-4136-aa3e-de271161a47a](https://github.com/heegh000/HYU-Assignment/assets/108382134/2991b6b4-74c9-41ae-9c5c-4bda1b19a40c)
+![238830281-26c677a5-1110-43d1-8108-05136af29768](https://github.com/heegh000/HYU-Assignment/assets/108382134/d44de978-8205-445e-a07f-e2834c5ddf56)
+
+
 
 - Please refer to the diagram above.
 
@@ -399,7 +402,8 @@ rwlock_acquire_writelock(rwlock_t *rwlock)
 }
 ```
 
-![P3M1_P5](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/0f47b89c-f5e3-4670-8395-54fd4d0dc4b0)
+![238830355-0f47b89c-f5e3-4670-8395-54fd4d0dc4b0](https://github.com/heegh000/HYU-Assignment/assets/108382134/ff3b451a-90c7-4ff9-aa78-801793e5f95e)
+
 
 - Please refer to the diagram above.
 
@@ -420,7 +424,8 @@ rwlock_release_readlock(rwlock_t *rwlock)
 }
 ```
 
-![P3M1_P6](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/9a02fc81-3d56-4b3a-b140-cf35e913c9d4)
+![238830399-9a02fc81-3d56-4b3a-b140-cf35e913c9d4](https://github.com/heegh000/HYU-Assignment/assets/108382134/09052120-0da1-424e-9e2a-fc805509275f)
+
 
 - Please refer to the diagram above.
 
@@ -440,8 +445,7 @@ rwlock_release_writelock(rwlock_t *rwlock)
 
 ## Writer Stravation
 
-![P3M1_P7](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/4f5e15b9-c410-4830-ae04-5401610f8173)
-
+![238830436-4f5e15b9-c410-4830-ae04-5401610f8173](https://github.com/heegh000/HYU-Assignment/assets/108382134/45dd5c04-3f7f-4b72-bd92-3023010c91b1)
 
 - To prevent writer starvation, I used 3 semaphore variable.
 - **wirtelock** is a semaphore to prevent writer starvation.
