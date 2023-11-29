@@ -66,8 +66,9 @@ struct proc {
 
 ### Stack Reuse
 
-![P2M3_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/8bea4475-a75e-4649-adc5-3c5694cfc49f)
-![P2M3_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/353d4253-bd14-4e23-8949-266aa22ce464)
+![238827213-8bea4475-a75e-4649-adc5-3c5694cfc49f](https://github.com/heegh000/HYU-Assignment/assets/108382134/a0bc35ae-d46c-4f3d-982b-8af2d367ada5)
+![238827218-353d4253-bd14-4e23-8949-266aa22ce464](https://github.com/heegh000/HYU-Assignment/assets/108382134/68f09472-33a3-47c5-8cde-c05ea4a09735)
+
 
 
 - The main thread stores the stack address space already allocated but unused.
@@ -77,7 +78,8 @@ struct proc {
 
 ### Abandoned Implementation
 
-![P2M3_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7ad851f9-37a7-49be-86ca-2ec707d14146)
+![238827482-7ad851f9-37a7-49be-86ca-2ec707d14146](https://github.com/heegh000/HYU-Assignment/assets/108382134/48efd33d-3bdf-4d7e-b149-32ffb7351678)
+
 
 - As written in Milestone 2, I tried that Stack or Heap extends downwards from 2GB address space.
 - I've spent a lot of time on this implementation, but I failed.
@@ -134,9 +136,7 @@ main(int argc, char *argv[])
   exit();
 }
 ```
-
-![P2M3_P4](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/b5ffa763-0e75-41fe-956d-df6a1ba76028)
-
+![238827547-b5ffa763-0e75-41fe-956d-df6a1ba76028](https://github.com/heegh000/HYU-Assignment/assets/108382134/5b28025e-92e1-406e-be5d-f9624dff75bd)
 
 - As a result of the test, I think there is no problem. I allowed it to happen when stack and heap alternate. And I know this is not good design.
 - It's a pity that I couldn't implement what I wanted because of my lack of ability.
@@ -172,16 +172,16 @@ main(int argc, char *argv[])
 - In order to traverse only the threads within the same thread group, I used double linked list.
 - The prevth of main thread is tail thread.
 
-![P2M3_P5](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/e4e15d54-3c63-4f83-a058-acae35c183fb)
+![238827874-e4e15d54-3c63-4f83-a058-acae35c183fb](https://github.com/heegh000/HYU-Assignment/assets/108382134/b8534cbd-e474-46f6-bbbc-1de08bbe14e4)
+
 
 - If **thread_create** is called, push into the tail positon.
-
-![P2M3_P6](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/7f999cf6-87cb-4eb6-a12e-0237e0420c23)
-
+![238827918-7f999cf6-87cb-4eb6-a12e-0237e0420c23](https://github.com/heegh000/HYU-Assignment/assets/108382134/b55ffa0a-a599-41ba-a6de-9115f8eb2c29)
 
 - If **thread_join** clears up the zombie thread, the thread is removed in the linked list.
 
-![P2M3_P7](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/2c9aa644-2188-4040-ba4c-67d7cb86f7e1)
+![238827951-2c9aa644-2188-4040-ba4c-67d7cb86f7e1](https://github.com/heegh000/HYU-Assignment/assets/108382134/06904c1a-eef4-4281-b0dc-1e34965c7032)
+
 
 - All thread have pointer to main thread because they must access shared member of main thread.
 - Main thread has pointer to recently run thread for RR scheduling.
@@ -223,7 +223,8 @@ if(myproc() && myproc()->state == RUNNING && tf->trapno == T_IRQ0+IRQ_TIMER) {
 
 ### 2. **thread_shced, thread_scheduler**
 
-![P2M3_P8](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/f986a477-cf9d-419d-b338-fe6923ce23cd)
+![238828364-f986a477-cf9d-419d-b338-fe6923ce23cd](https://github.com/heegh000/HYU-Assignment/assets/108382134/f5b697d3-612f-4171-9471-49dea57bdc92)
+
 
 ```c
 void
@@ -358,7 +359,7 @@ clear_thread(int idx) {
 - When fork is called, all threads must be copied.
 - The fork is the most difficult part in interaction with xv6, and I didn't fully finish.
 
-![P2M3_P9](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/5ebf814b-43fc-4d06-8afc-813f504f0797)
+![238828784-5ebf814b-43fc-4d06-8afc-813f504f0797](https://github.com/heegh000/HYU-Assignment/assets/108382134/382ec623-38be-4c25-8c84-9ca92aaa0ccd)
 
 - If all thread call fork and all thread is copyed, I think the number of process increase exponentially.
 - To solve it, I consider 3 design.
