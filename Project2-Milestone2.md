@@ -195,18 +195,16 @@ if(p->state == ZOMBIE) {
 
 ## Thread Group Linked List
 
-![P2M2_P1](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/19fcceaa-6029-454f-9eb5-5f6b34b719f9)
-
+![238826629-19fcceaa-6029-454f-9eb5-5f6b34b719f9](https://github.com/heegh000/HYU-Assignment/assets/108382134/a6fe0bb2-09a7-4a1f-ab79-670b9bc3b16a)
 
 - I added the next thread pointer, the previous thread pointer, and the main thread pointer the members of *struct proc.*
 - The prevth of main thread is tail thread.
 
-![P2M2_P2](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/c2994249-bf92-430a-8cc7-9e61ba559b81)
-
+![238826689-c2994249-bf92-430a-8cc7-9e61ba559b81](https://github.com/heegh000/HYU-Assignment/assets/108382134/2504c517-218b-4a39-bb37-36f892cdeaaa)
 
 - If **thread_create** is called, push into the tail positon.
 
-![P2M2_P3](https://github.com/heegh000/HYU-Operating-Systems/assets/108382134/45029d84-6e77-47d1-a15d-f75de6272798)
+![238826703-45029d84-6e77-47d1-a15d-f75de6272798](https://github.com/heegh000/HYU-Assignment/assets/108382134/0ad6a345-72be-48f5-9039-5bba2e93b9d0)
 
 - If **thread_join** clears up the zombie thread, the thread is removed in the linked list.
 
